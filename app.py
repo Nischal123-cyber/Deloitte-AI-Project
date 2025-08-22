@@ -55,7 +55,12 @@ st.markdown("""
 
 # Sidebar
 with st.sidebar:
-    st.image("https://via.placeholder.com/200x80/86BC25/FFFFFF?text=DELOITTE", width=200)
+    st.markdown("""
+    <div style="background: linear-gradient(45deg, #86BC25, #43B02A); padding: 20px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+        <h2 style="color: white; margin: 0; font-weight: bold;">DELOITTE</h2>
+        <p style="color: white; margin: 0; font-size: 14px;">AI Intelligence Platform</p>
+    </div>
+    """, unsafe_allow_html=True)
     st.markdown("### 🎯 AI Priorities 2026")
     st.markdown("**Agentic AI**: Autonomous marketing workflows")
     st.markdown("**Physical AI**: IoT & sensor integration")

@@ -124,7 +124,7 @@ with col2:
 # High-Value Leads Table
 st.markdown("### 🔥 High-Value Leads (Score ≥ 75)")
 
-high_value_leads = leads_df[leads_df['score'] >= 75].sort_values(by='score', ascending=False)
+high_value_leads = leads_df[leads_df['score'] >= 75].sort_values('score', ascending=False)
 
 if not high_value_leads.empty:
     # Display table with key information
