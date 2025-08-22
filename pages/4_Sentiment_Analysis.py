@@ -43,10 +43,8 @@ social_data = generate_social_media_data()
 def calculate_sentiment(text):
     """Calculate sentiment using TextBlob"""
     try:
-        from textblob import TextBlob
         blob = TextBlob(str(text))
-        sentiment = blob.sentiment
-        return float(sentiment.polarity)
+        return float(blob.sentiment.polarity)
     except Exception:
         return 0.0
 

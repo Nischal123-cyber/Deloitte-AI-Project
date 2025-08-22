@@ -8,6 +8,15 @@ This is a Streamlit-based AI Marketing Intelligence Platform designed for Deloit
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Updates (August 2025)
+
+- Fixed all LSP diagnostics and code errors for error-free operation
+- Improved OpenAI API key handling with better user guidance
+- Enhanced user experience with clear setup instructions
+- Added comprehensive API setup guide and troubleshooting
+- Optimized for Deloitte internship application presentation
+- All 6 AI modules fully functional and professionally presented
+
 ## System Architecture
 
 ### Frontend Architecture

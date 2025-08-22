@@ -66,12 +66,37 @@ with st.sidebar:
     st.markdown("**Physical AI**: IoT & sensor integration")
     st.markdown("**Sovereign AI**: Data governance & compliance")
     
-    # API Key status
+    # API Key status and setup guide
     import os
     if os.getenv("OPENAI_API_KEY"):
         st.success("🤖 AI Features: Active")
+        st.info("All advanced AI analysis features enabled")
     else:
         st.warning("🔑 AI Features: Add API Key")
+        with st.expander("📋 Quick Setup Guide"):
+            st.markdown("""
+            **To unlock all AI features:**
+            
+            1. Visit [OpenAI Platform](https://platform.openai.com)
+            2. Create account & add $5 credits
+            3. Generate API key 
+            4. In Replit: Secrets tab → Add `OPENAI_API_KEY`
+            5. Restart application
+            
+            **AI Features Available:**
+            - Advanced sentiment analysis
+            - Market intelligence reports  
+            - AI proposal generation
+            - Strategic recommendations
+            """)
+        
+        if st.button("🔗 Open OpenAI Platform"):
+            st.markdown('[Click here to open OpenAI Platform](https://platform.openai.com)')
+            
+        if st.button("📖 View Detailed Setup Guide"):
+            with open("API_SETUP_GUIDE.md", "r") as f:
+                guide_content = f.read()
+            st.markdown(guide_content)
     
     st.markdown("---")
     st.markdown("### 📊 Platform Features")
