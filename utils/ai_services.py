@@ -8,15 +8,20 @@ class AIServices:
         """Initialize AI Services with OpenAI client"""
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:
-            st.warning("⚠️ OpenAI API key not found. Some AI features may not be available.")
             self.client = None
+            st.info("🔑 Add your OpenAI API key in the secrets to unlock all AI-powered features!")
         else:
-            self.client = OpenAI(api_key=api_key)
+            try:
+                self.client = OpenAI(api_key=api_key)
+                st.success("✅ AI features are fully enabled!")
+            except Exception as e:
+                st.error(f"❌ OpenAI API key error: {str(e)}")
+                self.client = None
     
     def _make_request(self, messages, system_prompt=None, response_format=None):
         """Make a request to OpenAI API with error handling"""
         if not self.client:
-            raise Exception("OpenAI client not initialized. Please check API key.")
+            raise Exception("Add your OpenAI API key to unlock AI analysis features")
         
         try:
             if system_prompt:

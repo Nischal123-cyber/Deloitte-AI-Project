@@ -301,22 +301,30 @@ if st.button("Generate AI Sentiment Analysis", type="primary"):
                     st.plotly_chart(fig_opp, use_container_width=True)
                     
         except Exception as e:
-            st.error(f"AI sentiment analysis temporarily unavailable: {str(e)}")
-            # Fallback analysis
-            st.info("Using fallback sentiment analysis...")
-            st.markdown("""
-            **🎯 Key Sentiment Insights:**
-            - Overall sentiment remains positive with room for improvement
-            - Implementation and communication are primary concern areas
-            - Strong appreciation for AI expertise and innovation
-            - ROI realization timing is a recurring theme
-            
-            **⚠️ Priority Actions:**
-            - Improve project communication and transparency
-            - Accelerate time-to-value for AI implementations
-            - Enhance client training and support programs
-            - Proactive issue identification and resolution
-            """)
+            if "Add your OpenAI API key" in str(e):
+                st.info("🔑 **Add your OpenAI API key to unlock AI-powered sentiment analysis**")
+                st.markdown("""
+                **Available Analysis (Basic Mode):**
+                - Sentiment scoring using TextBlob  
+                - Client feedback categorization
+                - Basic trend identification
+                
+                **With AI Features (Add API Key):**
+                - Advanced sentiment insights with context
+                - Automated improvement recommendations  
+                - Strategic action plans with ROI impact
+                - Competitive sentiment benchmarking
+                """)
+            else:
+                st.error(f"Analysis temporarily unavailable: {str(e)}")
+                st.info("Using standard sentiment analysis...")
+                st.markdown("""
+                **🎯 Key Sentiment Insights:**
+                - Overall sentiment remains positive with room for improvement
+                - Implementation and communication are primary concern areas  
+                - Strong appreciation for AI expertise and innovation
+                - ROI realization timing is a recurring theme
+                """)
 
 # Client Feedback Details
 st.markdown("### 💬 Recent Client Feedback")

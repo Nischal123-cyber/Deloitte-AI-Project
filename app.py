@@ -66,6 +66,13 @@ with st.sidebar:
     st.markdown("**Physical AI**: IoT & sensor integration")
     st.markdown("**Sovereign AI**: Data governance & compliance")
     
+    # API Key status
+    import os
+    if os.getenv("OPENAI_API_KEY"):
+        st.success("🤖 AI Features: Active")
+    else:
+        st.warning("🔑 AI Features: Add API Key")
+    
     st.markdown("---")
     st.markdown("### 📊 Platform Features")
     st.markdown("- Lead Scoring & Qualification")
